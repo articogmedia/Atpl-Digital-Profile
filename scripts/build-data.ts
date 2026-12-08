@@ -189,7 +189,11 @@ function titleCase(value: string): string {
     .replace(/\bKphb\b/g, "KPHB")
     .replace(/\bIvf\b/g, "IVF")
     .replace(/\bEnt\b/g, "ENT")
-    .replace(/\bAmc\b/g, "AMC");
+    .replace(/\bAmc\b/g, "AMC")
+    .replace(/\bYp\b/g, "YP")
+    .replace(/\bBn\b/g, "BN")
+    .replace(/\bSr\b/g, "SR")
+    .replace(/\bYs\b/g, "YS");
 }
 
 function normalize(value: string): string {

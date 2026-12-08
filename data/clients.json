@@ -72,7 +72,7 @@
     "logo": "Hospitals/Dr Raos ENT.webp"
   },
   {
-    "name": "Dr Ys Reddy Dental Speciality Clinics",
+    "name": "Dr YS Reddy Dental Speciality Clinics",
     "location": "Ameerpet",
     "category": "Hospital",
     "logo": "Hospitals/YSR Speciality Dental Clinic.webp"
@@ -162,13 +162,13 @@
     "logo": "Pharma/Aragen Life Sciences - formerly GVK Bio.webp"
   },
   {
-    "name": "Yp Grand Hotel",
-    "location": "Bn Reddy Nagar",
+    "name": "YP Grand Hotel",
+    "location": "BN Reddy Nagar",
     "category": "Function Hall",
     "logo": null
   },
   {
-    "name": "Sr Function Hall",
+    "name": "SR Function Hall",
     "location": "Shamshabad",
     "category": "Function Hall",
     "logo": null

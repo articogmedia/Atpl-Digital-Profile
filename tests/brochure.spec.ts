@@ -33,6 +33,8 @@ for (const viewport of viewports) {
 
       const isMobile = viewport.width <= 700;
       if (isMobile) {
+        await expect(page.locator(".atpl-flipbook")).toBeVisible();
+        await page.getByRole("button", { name: "Reading" }).click();
         await expect(page.locator(".reading-view")).toBeVisible();
         const readingCanvas = await page.locator('[data-page-number="1"] .page-canvas').evaluate((element) => {
           const canvas = element as HTMLElement;
@@ -165,6 +167,30 @@ for (const viewport of viewports) {
     });
   });
 }
+
+test("one touch tap advances exactly one page in the mobile flipbook", async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  const page = await context.newPage();
+  await page.goto("/#page-1");
+  await expect(page.locator(".atpl-flipbook")).toBeVisible();
+
+  const bounds = await page.locator(".flipbook-positioner").boundingBox();
+  expect(bounds).not.toBeNull();
+  await page.touchscreen.tap(bounds!.x + bounds!.width * 0.75, bounds!.y + bounds!.height / 2);
+  await expect(page.locator(".page-controls span")).toHaveText(`2 / ${pageCount}`);
+  await context.close();
+});
+
+test("one mouse click advances exactly one page in the laptop flipbook", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/#page-1");
+  await expect(page.locator(".atpl-flipbook")).toBeVisible();
+
+  const bounds = await page.locator(".flipbook-positioner").boundingBox();
+  expect(bounds).not.toBeNull();
+  await page.mouse.click(bounds!.x + bounds!.width * 0.75, bounds!.y + bounds!.height / 2);
+  await expect(page.locator(".page-controls span")).toHaveText(`2 / ${pageCount}`);
+});
 
 test("all clients appear in their original group grids with supplied logos or text tiles", async ({ page }) => {
   await page.goto("/#page-12");

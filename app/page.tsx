@@ -18,7 +18,6 @@ export default function Home() {
 
   useEffect(() => {
     setFullscreenSupported(Boolean(document.fullscreenEnabled));
-    setReadingMode(window.matchMedia("(max-width: 700px)").matches);
     const onFullscreen = () => setIsFullscreen(Boolean(document.fullscreenElement));
     const onHash = () => {
       const match = window.location.hash.match(/^#page-(\d+)$/);

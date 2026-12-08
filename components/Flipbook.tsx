@@ -24,6 +24,7 @@ type PageScaleStyle = React.CSSProperties & {
 
 export default function Flipbook({ children, currentPage, onPageChange }: FlipbookProps) {
   const bookRef = useRef<ComponentRef<typeof HTMLFlipBook>>(null);
+  const pointerStart = useRef<{ pointerId: number; x: number; y: number; time: number } | null>(null);
   const [pageSize, setPageSize] = useState(520);
   const [portrait, setPortrait] = useState(() => typeof window !== "undefined" && matchMedia(portraitMedia).matches);
   const reduced = useMemo(() => typeof window !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches, []);
@@ -88,8 +89,33 @@ export default function Flipbook({ children, currentPage, onPageChange }: Flipbo
     transform: `translateX(${horizontalShift}px)`,
     "--page-scale": pageSize / 520,
   };
+  function handlePointerDown(event: React.PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
+    if (event.target instanceof Element && event.target.closest("a, button")) return;
+    pointerStart.current = {
+      pointerId: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      time: performance.now(),
+    };
+  }
+
+  function handlePointerUp(event: React.PointerEvent<HTMLDivElement>) {
+    const start = pointerStart.current;
+    if (!start || start.pointerId !== event.pointerId) return;
+    pointerStart.current = null;
+    if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
+    if (event.target instanceof Element && event.target.closest("a, button")) return;
+    if (performance.now() - start.time >= 250 || Math.hypot(event.clientX - start.x, event.clientY - start.y) >= 10) return;
+
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const leftThreshold = portrait ? bounds.left + bounds.width / 3 : bounds.left + bounds.width / 2;
+    if (event.clientX < leftThreshold) bookRef.current?.pageFlip()?.flipPrev();
+    else bookRef.current?.pageFlip()?.flipNext();
+  }
+
   return (
-    <div className="flipbook-positioner" style={positionerStyle}>
+    <div className="flipbook-positioner" style={positionerStyle} onPointerDown={handlePointerDown} onPointerUp={handlePointerUp}>
       <HTMLFlipBook
         key={`${portrait ? "portrait" : "landscape"}-${pageSize}`}
         ref={bookRef}
