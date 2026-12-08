@@ -1,0 +1,392 @@
+[
+  {
+    "name": "Nivee Villas",
+    "location": "Tellapur",
+    "category": "Residences",
+    "logo": "Residences/Nivee Property.webp"
+  },
+  {
+    "name": "ITC GMP",
+    "location": "Residences",
+    "category": "Residences",
+    "logo": "Residences/ITC Limited.webp"
+  },
+  {
+    "name": "Ace Ventures",
+    "location": "Nagole",
+    "category": "Residences",
+    "logo": "Residences/Ace Ventures.webp"
+  },
+  {
+    "name": "Speed Infra",
+    "location": "Shamshabad",
+    "category": "Residences",
+    "logo": "Residences/Speed Infra.webp"
+  },
+  {
+    "name": "My Home Ankura",
+    "location": "Tellapur",
+    "category": "Residences",
+    "logo": "Residences/My Home Group.webp"
+  },
+  {
+    "name": "One Hyd Park",
+    "location": "Banjara Hills",
+    "category": "Residences",
+    "logo": null
+  },
+  {
+    "name": "Akkineni Nagarjuna Residence",
+    "location": "",
+    "category": "Outdoor Air Conditioning",
+    "logo": null
+  },
+  {
+    "name": "Ram Charan Farm House",
+    "location": "",
+    "category": "Outdoor Air Conditioning",
+    "logo": null
+  },
+  {
+    "name": "Sandeep",
+    "location": "Banjara Hills",
+    "category": "Outdoor Air Conditioning",
+    "logo": null
+  },
+  {
+    "name": "Fahad Fazil Residence",
+    "location": "",
+    "category": "Outdoor Air Conditioning",
+    "logo": null
+  },
+  {
+    "name": "Wellness Multi Speciality Hospitals",
+    "location": "Nizamabad",
+    "category": "Hospital",
+    "logo": "Hospitals/Wellness Hospitals.webp"
+  },
+  {
+    "name": "Dr GVS Rao  ENT Super Speciality Hospital",
+    "location": "KPHB",
+    "category": "Hospital",
+    "logo": "Hospitals/Dr Raos ENT.webp"
+  },
+  {
+    "name": "Dr Ys Reddy Dental Speciality Clinics",
+    "location": "Ameerpet",
+    "category": "Hospital",
+    "logo": "Hospitals/YSR Speciality Dental Clinic.webp"
+  },
+  {
+    "name": "American Eye Hospitals",
+    "location": "Ameenpur, Begumpet",
+    "category": "Hospital",
+    "logo": "Hospitals/American Laser Eye Hospitals.webp"
+  },
+  {
+    "name": "Dr Agarwal Eye Hospital",
+    "location": "Secunderabad",
+    "category": "Hospital",
+    "logo": "Hospitals/Dr Agarwals Eye Hospital.webp"
+  },
+  {
+    "name": "Aayush Hospitals",
+    "location": "Vijayawada",
+    "category": "Hospital",
+    "logo": "Hospitals/Aayush Hospitals.webp"
+  },
+  {
+    "name": "Sasha Skin & Luxe",
+    "location": "Madhapur, Hyderabad",
+    "category": "Hospital",
+    "logo": "Hospitals/Sasha Luxe.webp"
+  },
+  {
+    "name": "Medicover IVF",
+    "location": "Madhapur, Hyderabad",
+    "category": "Hospital",
+    "logo": "Hospitals/Medicover Fertility.webp"
+  },
+  {
+    "name": "Eraya Infertility",
+    "location": "Nanakramguda, Hyderabad",
+    "category": "Hospital",
+    "logo": "Hospitals/Eraya Fertility.webp"
+  },
+  {
+    "name": "Jayan's Clinic",
+    "location": "Kondapur, Hyderabad",
+    "category": "Hospital",
+    "logo": "Hospitals/Jayans Clinic.webp"
+  },
+  {
+    "name": "KIMS Saveera",
+    "location": "Anantapur",
+    "category": "Hospital",
+    "logo": "Hospitals/KIMS Hospitals.webp"
+  },
+  {
+    "name": "Skanda Hospitals",
+    "location": "Tellapur, Hyderabad",
+    "category": "Hospital",
+    "logo": null
+  },
+  {
+    "name": "Pet Hospital",
+    "location": "Road No 12, Banjara Hills, Hyderabad",
+    "category": "Hospital",
+    "logo": null
+  },
+  {
+    "name": "Dr Reddy's Labs",
+    "location": "Miyapur",
+    "category": "Pharma",
+    "logo": "Pharma/Dr Reddys.webp"
+  },
+  {
+    "name": "Granules India",
+    "location": "Doolapally",
+    "category": "Pharma",
+    "logo": "Pharma/Granules India.webp"
+  },
+  {
+    "name": "Mithros",
+    "location": "Nacharam",
+    "category": "Pharma",
+    "logo": "Pharma/Mithros Chemicals.webp"
+  },
+  {
+    "name": "Aragen Life Sciences (formerly GVK Bio)",
+    "location": "Nacharam",
+    "category": "Pharma",
+    "logo": "Pharma/Aragen Life Sciences - formerly GVK Bio.webp"
+  },
+  {
+    "name": "Yp Grand Hotel",
+    "location": "Bn Reddy Nagar",
+    "category": "Function Hall",
+    "logo": null
+  },
+  {
+    "name": "Sr Function Hall",
+    "location": "Shamshabad",
+    "category": "Function Hall",
+    "logo": null
+  },
+  {
+    "name": "Rajah Convention",
+    "location": "Kapra",
+    "category": "Function Hall",
+    "logo": null
+  },
+  {
+    "name": "Vikarabad Function Hall",
+    "location": "",
+    "category": "Function Hall",
+    "logo": null
+  },
+  {
+    "name": "Peddi Convention",
+    "location": "Kompally",
+    "category": "Function Hall",
+    "logo": null
+  },
+  {
+    "name": "True Basket",
+    "location": "Nellore",
+    "category": "Super Markets",
+    "logo": null
+  },
+  {
+    "name": "Anand Mart. - 2 Stores",
+    "location": "",
+    "category": "Super Markets",
+    "logo": null
+  },
+  {
+    "name": "Rain Mall",
+    "location": "Nellore",
+    "category": "Super Markets",
+    "logo": null
+  },
+  {
+    "name": "Xiti Showrooms",
+    "location": "Jubilee Hills",
+    "category": "Showrooms",
+    "logo": "Showrooms/Xiti Weaves.webp"
+  },
+  {
+    "name": "Sirimalle Showroom",
+    "location": "Jubilee Hills",
+    "category": "Showrooms",
+    "logo": "Showrooms/Sirimalle.webp"
+  },
+  {
+    "name": "Kensho Interiors",
+    "location": "Film Nagar",
+    "category": "Showrooms",
+    "logo": "Showrooms/Kensho.webp"
+  },
+  {
+    "name": "PNR Bath House",
+    "location": "Nellore",
+    "category": "Showrooms",
+    "logo": "Showrooms/PNR Bath House.webp"
+  },
+  {
+    "name": "Sai Marketing - Electrical Showroom",
+    "location": "Troop Bazar",
+    "category": "Showrooms",
+    "logo": null
+  },
+  {
+    "name": "Sai Wardha",
+    "location": "Road No 45, Jubilee Hills",
+    "category": "Offices",
+    "logo": "Offices/Sai Wardha.webp"
+  },
+  {
+    "name": "Priya Cements",
+    "location": "Begumpet, Hyderabad",
+    "category": "Offices",
+    "logo": "Offices/Priya Cement.webp"
+  },
+  {
+    "name": "Kapil Infra",
+    "location": "Nanakramguda",
+    "category": "Offices",
+    "logo": "Offices/Kapil Power.webp"
+  },
+  {
+    "name": "Suvarna Durga Constructions",
+    "location": "Nanakramguda",
+    "category": "Offices",
+    "logo": "Offices/Suvarna Durga Group.webp"
+  },
+  {
+    "name": "Speed Echelon",
+    "location": "Shamshabad",
+    "category": "Offices",
+    "logo": "Residences/Speed Infra.webp"
+  },
+  {
+    "name": "Orbit Pilot Corporate Office",
+    "location": "Srinagar Colony",
+    "category": "Offices",
+    "logo": "Offices/Orbit Flight Training Centre.webp"
+  },
+  {
+    "name": "BKC Connect",
+    "location": "Road No 45, Jubilee Hills",
+    "category": "Offices",
+    "logo": null
+  },
+  {
+    "name": "Cohort- Kondapur",
+    "location": "",
+    "category": "Co-working Spaces",
+    "logo": "Coworking/Cohort Coworking.webp"
+  },
+  {
+    "name": "Cohort",
+    "location": "Jubilee Metro",
+    "category": "Co-working Spaces",
+    "logo": "Coworking/Cohort Coworking.webp"
+  },
+  {
+    "name": "Well Work",
+    "location": "Gachibowli",
+    "category": "Co-working Spaces",
+    "logo": "Coworking/WellWork.webp"
+  },
+  {
+    "name": "Procter & Gamble",
+    "location": "Kothur",
+    "category": "Factories",
+    "logo": "Factories/Procter and Gamble.webp"
+  },
+  {
+    "name": "Vasantha Tools",
+    "location": "Balanagar",
+    "category": "Factories",
+    "logo": "Factories/Vasantha Tool Crafts.webp"
+  },
+  {
+    "name": "Syngenta Seeds",
+    "location": "Medchal",
+    "category": "Factories",
+    "logo": "Factories/Syngenta.webp"
+  },
+  {
+    "name": "Kapil Drones",
+    "location": "",
+    "category": "Factories",
+    "logo": "Factories/Kapil Future Tech.webp"
+  },
+  {
+    "name": "KIA Factory",
+    "location": "Penugonda",
+    "category": "Factories",
+    "logo": "Factories/Kia.webp"
+  },
+  {
+    "name": "Vector Drones",
+    "location": "",
+    "category": "Factories",
+    "logo": null
+  },
+  {
+    "name": "The Platinum Hotel",
+    "location": "Himayatnagar",
+    "category": "Hotels",
+    "logo": "Hotels/The Platinum Hotel.webp"
+  },
+  {
+    "name": "Kingdome Klub and Kitchen",
+    "location": "Financial District",
+    "category": "Hotels",
+    "logo": "Hotels/Kingdome Klub and Kitchen.webp"
+  },
+  {
+    "name": "Alexander Luxury Hotel",
+    "location": "Anantapur",
+    "category": "Hotels",
+    "logo": "Hotels/Alexander Luxury Hotel.webp"
+  },
+  {
+    "name": "Sri City Inn",
+    "location": "Tada",
+    "category": "Hotels",
+    "logo": null
+  },
+  {
+    "name": "Humnabad Hotel",
+    "location": "",
+    "category": "Hotels",
+    "logo": null
+  },
+  {
+    "name": "Rajahamsa Hotel",
+    "location": "Anantapur",
+    "category": "Hotels",
+    "logo": null
+  },
+  {
+    "name": "LBRCE",
+    "location": "Mylavaram",
+    "category": "Educational Institutes",
+    "logo": "Education/LBRCE Mylavaram.webp"
+  },
+  {
+    "name": "Sri Chaitanya College",
+    "location": "Ameerpet",
+    "category": "Educational Institutes",
+    "logo": "Education/Sri Chaitanya.webp"
+  },
+  {
+    "name": "NIT",
+    "location": "Warangal",
+    "category": "Educational Institutes",
+    "logo": "Education/NIT Warangal.webp"
+  }
+]
