@@ -9,12 +9,19 @@ import {
 import clients from "@/data/clients.json";
 
 const Flipbook = dynamic(() => import("@/components/Flipbook"), { ssr: false });
+const portraitMedia = "(max-width: 700px), (max-width: 900px) and (orientation: portrait)";
+
+function getSpreadStart(page: number) {
+  return page === 0 || page % 2 === 1 ? page : page - 1;
+}
+
 export default function Home() {
   const [currentPage, setCurrentPage] = useState(0);
   const [fullscreenSupported, setFullscreenSupported] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [readingMode, setReadingMode] = useState(false);
+  const [portraitLayout, setPortraitLayout] = useState(false);
 
   useEffect(() => {
     setFullscreenSupported(Boolean(document.fullscreenEnabled));
@@ -32,19 +39,32 @@ export default function Home() {
     };
   }, []);
 
-  const { pages, menu } = useMemo(() => {
+  useEffect(() => {
+    const media = window.matchMedia(portraitMedia);
+    const updatePortraitLayout = () => setPortraitLayout(media.matches);
+    updatePortraitLayout();
+    media.addEventListener("change", updatePortraitLayout);
+    return () => media.removeEventListener("change", updatePortraitLayout);
+  }, []);
+
+  const { pages, navigation } = useMemo(() => {
     const categories = [...new Set(clients.map((client) => client.category))];
     let nextClientPage = 12;
-    const clientPages = categories.flatMap((category) => {
+    const clientEntries = categories.flatMap((category) => {
       const categoryClients = clients.filter((client) => client.category === category)
         .sort((a, b) => Number(!a.logo) - Number(!b.logo));
       const chunks = Array.from({ length: Math.ceil(categoryClients.length / 8) }, (_, index) =>
         categoryClients.slice(index * 8, (index + 1) * 8),
       );
       return chunks.map((records, index) => {
-        const page = nextClientPage++;
+        const pageNumber = nextClientPage++;
         const heading = index === 0 ? category : `${category} (continued)`;
-        return <ClientGridPage key={`${category}-${index}`} category={heading} clients={records} page={page} />;
+        const title = chunks.length > 1 ? `${category} (${index + 1})` : category;
+        return {
+          page: pageNumber - 1,
+          title,
+          content: <ClientGridPage key={`${category}-${index}`} category={heading} clients={records} page={pageNumber} />,
+        };
       });
     });
     const contactPage = nextClientPage;
@@ -56,17 +76,46 @@ export default function Home() {
       <ProcessPage key="process" />,
       ...PRODUCT_DETAILS.map((product, index) => <ProductPage key={product.id} product={product} page={6 + index} />),
       <ClientIntroPage key="client-intro" page={11} />,
-      ...clientPages,
+      ...clientEntries.map(({ content }) => content),
       <ContactPage key="contact" page={contactPage} />,
     ];
     return {
       pages: pageList,
-      menu: [
-        ["Cover", 0], ["About", 1], ["Services", 2], ["Why ATPL", 3], ["Process", 4],
-        ["Products", 5], ["Clients", 10], ["Client list", 11], ["Contact", pageList.length - 1],
-      ] as const,
+      navigation: [
+        {
+          title: "Company",
+          pages: [
+            { page: 0, title: "Cover" },
+            { page: 1, title: "About ATPL" },
+            { page: 2, title: "Services" },
+            { page: 3, title: "Why ATPL" },
+            { page: 4, title: "Our installation process" },
+          ],
+        },
+        {
+          title: "Products",
+          pages: PRODUCT_DETAILS.map((product, index) => ({ page: 5 + index, title: product.title })),
+        },
+        {
+          title: "Clients",
+          pages: [
+            { page: 10, title: "Trusted across industries" },
+            ...clientEntries.map(({ page, title }) => ({ page, title })),
+          ],
+        },
+        {
+          title: "Get in touch",
+          pages: [{ page: pageList.length - 1, title: "Contact" }],
+        },
+      ],
     };
   }, []);
+
+  const singlePageMode = readingMode || portraitLayout;
+  const visibleFirstPage = singlePageMode ? currentPage : getSpreadStart(currentPage);
+  const visibleLastPage = singlePageMode || currentPage === 0
+    ? visibleFirstPage
+    : Math.min(visibleFirstPage + 1, pages.length - 1);
 
   async function toggleFullscreen() {
     const doc = document as Document & { webkitExitFullscreen?: () => Promise<void> | void };
@@ -90,6 +139,27 @@ export default function Home() {
     setCurrentPage(targetPage);
   }
 
+  function turnPage(direction: -1 | 1) {
+    if (singlePageMode) {
+      goTo(currentPage + direction);
+      return;
+    }
+
+    const spreadStart = getSpreadStart(currentPage);
+    const targetPage = direction > 0
+      ? spreadStart === 0 ? 1 : spreadStart + 2
+      : Math.max(0, spreadStart - 2);
+    goTo(targetPage);
+  }
+
+  function handleFlipbookPageChange(page: number) {
+    const reportedPage = Math.max(0, Math.min(pages.length - 1, page));
+    const sameSpread = singlePageMode
+      ? currentPage === reportedPage
+      : getSpreadStart(currentPage) === getSpreadStart(reportedPage);
+    if (!sameSpread) setCurrentPage(reportedPage);
+  }
+
   useEffect(() => {
     if (readingMode) {
       const hash = `#page-${currentPage + 1}`;
@@ -100,15 +170,19 @@ export default function Home() {
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
-      if (event.key === "ArrowRight") goTo(currentPage + 1);
-      if (event.key === "ArrowLeft") goTo(currentPage - 1);
+      if (event.key === "ArrowRight") turnPage(1);
+      if (event.key === "ArrowLeft") turnPage(-1);
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [currentPage]);
+  }, [currentPage, singlePageMode]);
 
-  let activeMenu = 0;
-  menu.forEach(([, page], index) => { if (page <= currentPage) activeMenu = index; });
+  useEffect(() => {
+    document.getElementById(`navigation-page-${currentPage + 1}`)?.scrollIntoView({
+      block: "nearest",
+      inline: "nearest",
+    });
+  }, [currentPage, mobileMenuOpen]);
 
   return (
     <main className="shell">
@@ -141,18 +215,37 @@ export default function Home() {
               {pages.map((content, index) => <div className="reading-page" id={`reading-page-${index + 1}`} key={`reading-${index}`}>{content}</div>)}
             </div>
           ) : (
-            <Flipbook currentPage={currentPage} onPageChange={setCurrentPage}>{pages}</Flipbook>
+            <Flipbook currentPage={currentPage} onPageChange={handleFlipbookPageChange}>{pages}</Flipbook>
           )}
           <div className="page-controls" aria-label="Page controls">
-            <button type="button" aria-label="Previous page" onClick={() => goTo(currentPage - 1)} disabled={currentPage === 0}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
-            <span>{currentPage + 1} / {pages.length}</span>
-            <button type="button" aria-label="Next page" onClick={() => goTo(currentPage + 1)} disabled={currentPage === pages.length - 1}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+            <button type="button" aria-label="Previous page" onClick={() => turnPage(-1)} disabled={visibleFirstPage === 0}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+            <span>{visibleFirstPage + 1}{visibleLastPage > visibleFirstPage ? `–${visibleLastPage + 1}` : ""} / {pages.length}</span>
+            <button type="button" aria-label="Next page" onClick={() => turnPage(1)} disabled={visibleLastPage === pages.length - 1}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
           </div>
         </div>
       </section>
 
-      <nav id="section-menu" className={`section-menu${mobileMenuOpen ? " menu-open" : ""}`} aria-label="Brochure sections">
-        {menu.map(([label, page], index) => <button key={label} type="button" className={index === activeMenu ? "active" : ""} onClick={() => goTo(page)}>{label}</button>)}
+      <nav id="section-menu" className={`section-menu${mobileMenuOpen ? " menu-open" : ""}`} aria-label="Brochure pages">
+        {navigation.map((group) => (
+          <div className="navigation-group" key={group.title}>
+            <h2>{group.title}</h2>
+            <div className="navigation-group-pages">
+              {group.pages.map(({ page, title }) => (
+                <button
+                  id={`navigation-page-${page + 1}`}
+                  key={page}
+                  type="button"
+                  className={page === currentPage ? "active" : ""}
+                  aria-current={page === currentPage ? "page" : undefined}
+                  onClick={() => goTo(page)}
+                >
+                  <span className="navigation-page-number">{String(page + 1).padStart(2, "0")}</span>
+                  <span className="navigation-page-title">{title}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
       </nav>
 
       <footer className="footer"><span>Air Trendz Private Limited</span><span>Interactive 3D flipbook · {pages.length} pages</span></footer>

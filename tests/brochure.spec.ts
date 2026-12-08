@@ -4,6 +4,12 @@ import clients from "../data/clients.json";
 
 const pageCount = 25;
 const screenshotsDirectory = "test-results/screenshots";
+function expectedCounter(pageNumber: number, singlePage: boolean) {
+  if (singlePage || pageNumber === 1) return `${pageNumber} / ${pageCount}`;
+  const first = pageNumber % 2 === 0 ? pageNumber : pageNumber - 1;
+  return `${first}–${Math.min(first + 1, pageCount)} / ${pageCount}`;
+}
+
 const viewports = [
   { name: "1920x1080", width: 1920, height: 1080 },
   { name: "1440x900", width: 1440, height: 900 },
@@ -60,13 +66,15 @@ for (const viewport of viewports) {
       }
 
       const failures: string[] = [];
+      const singlePage = viewport.width <= 700
+        || (viewport.width <= 900 && viewport.height > viewport.width);
       for (let pageNumber = 1; pageNumber <= pageCount; pageNumber++) {
         if (pageNumber > 1) {
           await page.evaluate((number) => {
             window.location.hash = `#page-${number}`;
           }, pageNumber);
         }
-        await expect(page.locator(".page-controls span")).toHaveText(`${pageNumber} / ${pageCount}`);
+        await expect(page.locator(".page-controls span")).toHaveText(expectedCounter(pageNumber, singlePage));
         await page.waitForTimeout(760);
 
         const measurements = await page.locator(`[data-page-number="${pageNumber}"]`).evaluate(async (articleElement) => {
@@ -141,7 +149,7 @@ for (const viewport of viewports) {
           ["last spread", 25],
         ] as const) {
           await page.goto(`/?alignment=${pageNumber}#page-${pageNumber}`);
-          await expect(page.locator(".page-controls span")).toHaveText(`${pageNumber} / ${pageCount}`);
+          await expect(page.locator(".page-controls span")).toHaveText(expectedCounter(pageNumber, singlePage));
           await page.waitForTimeout(1000);
           const alignment = await page.evaluate(() => {
             const rects = [...document.querySelectorAll<HTMLElement>(".stf__item")]
@@ -189,7 +197,41 @@ test("one mouse click advances exactly one page in the laptop flipbook", async (
   const bounds = await page.locator(".flipbook-positioner").boundingBox();
   expect(bounds).not.toBeNull();
   await page.mouse.click(bounds!.x + bounds!.width * 0.75, bounds!.y + bounds!.height / 2);
+  await expect(page.locator(".page-controls span")).toHaveText(`2–3 / ${pageCount}`);
+});
+
+test("page navigation selects each page and advances by spread on desktop", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/#page-1");
+
+  const navigation = page.getByRole("navigation", { name: "Brochure pages" });
+  await expect(navigation.locator(".navigation-page-number")).toHaveCount(pageCount);
+  await expect(navigation.getByRole("heading")).toHaveText(["Company", "Products", "Clients", "Get in touch"]);
+  const selectedRightPage = navigation.getByRole("button", { name: "05 Our installation process" });
+  await selectedRightPage.click();
+  await expect(selectedRightPage).toHaveAttribute("aria-current", "page");
+  await expect(page).toHaveURL(/#page-5$/);
+  await expect(page.locator(".page-controls span")).toHaveText(`4–5 / ${pageCount}`);
+
+  await page.getByRole("button", { name: "Next page" }).click();
+  await expect(page.locator(".page-controls span")).toHaveText(`6–7 / ${pageCount}`);
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.locator(".page-controls span")).toHaveText(`4–5 / ${pageCount}`);
+
+  await expect(navigation.getByRole("button", { name: "14 Hospital (1)" })).toBeVisible();
+  await expect(navigation.getByRole("button", { name: "15 Hospital (2)" })).toBeVisible();
+});
+
+test("mobile flipbook and reading mode continue one page at a time", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/#page-1");
+  await expect(page.locator(".atpl-flipbook")).toBeVisible();
+
+  await page.getByRole("button", { name: "Next page" }).click();
   await expect(page.locator(".page-controls span")).toHaveText(`2 / ${pageCount}`);
+  await page.getByRole("button", { name: "Reading" }).click();
+  await page.getByRole("button", { name: "Next page" }).click();
+  await expect(page.locator(".page-controls span")).toHaveText(`3 / ${pageCount}`);
 });
 
 test("all clients appear in their original group grids with supplied logos or text tiles", async ({ page }) => {
